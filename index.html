@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CBN Fiber & CBN Enterprise</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary-bg: #020617;
+      --accent: #1f6feb;
+      --accent-soft: #38bdf8;
+      --accent-deep: #1d4ed8;
+      --dark: #020617;
+      --muted: #64748b;
+      --light: #0f172a;
+      --surface: #020617;
+      --surface-soft: #02081c;
+      --border-soft: #1e293b;
+      --shadow-soft: 0 22px 60px rgba(15,23,42,0.85);
+      --radius-xl: 30px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --transition-fast: 0.25s ease;
+      --max-width: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #0b1120 0, #020617 55%, #020617 100%);
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Sticky Header */
+
+    header.site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(90deg, rgba(15,23,42,0.88), rgba(15,23,42,0.96));
+      border-bottom: 1px solid rgba(37,99,235,0.4);
+      transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    header.site-header.scrolled {
+      background: rgba(15,23,42,0.98);
+      box-shadow: 0 18px 50px rgba(15,23,42,0.9);
+      transform: translateY(0);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 140px;
+      height: auto;
+      filter: drop-shadow(0 8px 18px rgba(15,23,42,0.9));
+    }
+
+    .nav-main {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.95rem;
+      color: #cbd5f5;
+    }
+
+    .nav-main a {
+      position: relative;
+      padding-bottom: 0.25rem;
+    }
+
+    .nav-main a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+      transition: width var(--transition-fast);
+    }
+
+    .nav-main a:hover::after {
+      width: 100%;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .pill {
+      border-radius: var(--radius-pill);
+      padding: 0.3rem 0.9rem;
+      border: 1px solid rgba(148,163,184,0.6);
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(15,23,42,0.8);
+      color: #e5e7eb;
+    }
+
+    .btn-primary {
+      border-radius: var(--radius-pill);
+      padding: 0.6rem 1.6rem;
+      border: none;
+      background: radial-gradient(circle at top left, var(--accent-soft), var(--accent));
+      color: #0b1120;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 16px 40px rgba(56,189,248,0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 55px rgba(56,189,248,0.75);
+      filter: brightness(1.05);
+    }
+
+    .btn-ghost {
+      border-radius: var(--radius-pill);
+      padding: 0.6rem 1.4rem;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: rgba(15,23,42,0.9);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 500;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform 0.2s ease;
+      color: #e5e7eb;
+      font-size: 0.8rem;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(30,64,175,0.95);
+      border-color: rgba(129,140,248,0.9);
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: rgba(15,23,42,0.9);
+    }
+
+    .hamburger span {
+      width: 16px;
+      height: 2px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .hamburger span::before,
+    .hamburger span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 16px;
+      height: 2px;
+      background: #e5e7eb;
+      border-radius: 999px;
+    }
+
+    .hamburger span::before {
+      top: -5px;
+    }
+    .hamburger span::after {
+      top: 5px;
+    }
+
+    /* Sections */
+
+    main {
+      padding-top: 82px;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      position: relative;
+    }
+
+    /* Hero with parallax */
+
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: #e5e7eb;
+    }
+
+    .hero-parallax-layer {
+      position: absolute;
+      inset: -10%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.35;
+      z-index: -3;
+      transform: translate3d(0,0,0);
+    }
+
+    .hero-parallax-layer.surface-grid {
+      background-image:
+        radial-gradient(circle at top left, rgba(56,189,248,0.45), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(37,99,235,0.6), transparent 55%);
+      mix-blend-mode: screen;
+      opacity: 0.9;
+    }
+
+    .hero-parallax-layer.fibre-wave {
+      background-image: url("assets/wave of highspeed data flying fibre.jpg");
+      opacity: 0.28;
+      mix-blend-mode: screen;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--accent-soft);
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 4.4vw, 3.4rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: #cbd5f5;
+      max-width: 36rem;
+      margin-bottom: 1.8rem;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-main-card {
+      border-radius: 34px;
+      background: radial-gradient(circle at top left, rgba(15,23,42,0.6), rgba(15,23,42,0.95));
+      padding: 1.3rem;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(26px);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(148,163,248,0.3);
+    }
+
+    .hero-main-card img.hero-main-img {
+      border-radius: 26px;
+      object-fit: cover;
+      width: 100%;
+      height: 310px;
+    }
+
+    .hero-float-top {
+      position: absolute;
+      left: -14px;
+      top: -10px;
+      width: 210px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(15,23,42,0.95);
+      border: 1px solid rgba(56,189,248,0.5);
+      transform: rotate(-6deg);
+    }
+
+    .hero-float-top img {
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .hero-float-pill {
+      position: absolute;
+      right: 14px;
+      bottom: 16px;
+      border-radius: var(--radius-xl);
+      padding: 0.9rem 1.1rem;
+      background: radial-gradient(circle at top left, var(--accent-soft), var(--accent-deep));
+      color: #0b1120;
+      box-shadow: 0 20px 55px rgba(37,99,235,0.9);
+      max-width: 240px;
+      font-size: 0.78rem;
+    }
+
+    .hero-float-pill span {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      opacity: 0.9;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-float-pill strong {
+      font-size: 0.92rem;
+    }
+
+    /* Generic sections */
+
+    .section-heading {
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-heading.center {
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font-size: 1.9rem;
+      margin-bottom: 0.5rem;
+      color: #e5e7eb;
+    }
+
+    .section-heading p {
+      color: #94a3b8;
+      max-width: 40rem;
+      font-size: 0.92rem;
+    }
+
+    .section-heading.center p {
+      margin: 0.25rem auto 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(15,23,42,0.95), rgba(15,23,42,1));
+      padding: 1.5rem;
+      box-shadow: 0 18px 40px rgba(15,23,42,0.85);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background 0.25s ease;
+      border: 1px solid rgba(51,65,85,0.95);
+    }
+
+    .card:hover {
+      transform: translateY(-5px) translateZ(0);
+      box-shadow: 0 26px 80px rgba(15,23,42,0.95);
+      border-color: rgba(56,189,248,0.8);
+      background: radial-gradient(circle at top left, rgba(30,64,175,0.95), rgba(15,23,42,1));
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #e5e7eb;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #cbd5f5;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-radius: var(--radius-pill);
+      padding: 0.3rem 0.7rem;
+      background: rgba(56,189,248,0.12);
+      color: var(--accent-soft);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    /* Cyber section */
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.6rem;
+      align-items: center;
+    }
+
+    .stacked-img-main {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(15,23,42,0.95);
+      border: 1px solid rgba(37,99,235,0.7);
+    }
+
+    .stacked-img-main img {
+      height: 260px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .stacked-mini {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .stacked-mini img {
+      border-radius: 999px;
+      height: 50px;
+      object-fit: cover;
+      opacity: 0.88;
+    }
+
+    .partner-logos {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .partner-logos img {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(0.1);
+    }
+
+    /* Promo tiles */
+
+    .promo-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .promo-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .promo-card-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 16px 45px rgba(15,23,42,0.9);
+      border: 1px solid rgba(37,99,235,0.7);
+    }
+
+    /* Value proposition */
+
+    .value-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    .value-highlight span {
+      border-radius: var(--radius-pill);
+      padding: 0.3rem 0.85rem;
+      border: 1px solid rgba(51,65,85,0.9);
+      font-size: 0.78rem;
+      background: rgba(15,23,42,0.95);
+      color: #cbd5f5;
+    }
+
+    /* Flip cards (for advantages) */
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      perspective: 1200px;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: relative;
+      width: 100%;
+      backface-visibility: hidden;
+    }
+
+    .flip-face.back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+    }
+
+    /* Packages */
+
+    .package-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .package-card {
+      position: relative;
+      padding: 1.7rem 1.4rem;
+    }
+
+    .package-price {
+      font-weight: 700;
+      color: var(--accent-soft);
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .package-note {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-bottom: 0.5rem;
+    }
+
+    .chip {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border-radius: var(--radius-pill);
+      padding: 0.28rem 0.65rem;
+      border: 1px solid rgba(51,65,85,0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-bottom: 0.55rem;
+      background: rgba(15,23,42,0.96);
+      color: #e5e7eb;
+    }
+
+    .package-card.featured {
+      background: radial-gradient(circle at top left, rgba(37,99,235,0.8), rgba(15,23,42,1));
+      box-shadow: 0 24px 70px rgba(37,99,235,0.9);
+    }
+
+    .chart {
+      margin-top: 2rem;
+      background: radial-gradient(circle at top left, rgba(15,23,42,1), rgba(15,23,42,0.98));
+      border-radius: var(--radius-xl);
+      padding: 1.4rem 1.6rem 1.8rem;
+      box-shadow: 0 22px 60px rgba(15,23,42,0.95);
+      border: 1px solid rgba(37,99,235,0.85);
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.9rem;
+      height: 130px;
+      margin-top: 1.25rem;
+    }
+
+    .chart-bar {
+      flex: 1;
+      border-radius: 999px 999px 12px 12px;
+      background: linear-gradient(180deg, #38bdf8, #1d4ed8);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .chart-bar span {
+      font-size: 0.75rem;
+      color: #e5e7eb;
+      padding: 0.25rem 0.5rem;
+      margin-bottom: 0.45rem;
+      text-align: center;
+    }
+
+    .chart-bar:nth-child(1) { height: 40%; }
+    .chart-bar:nth-child(2) { height: 65%; }
+    .chart-bar:nth-child(3) { height: 100%; }
+
+    .chart-caption {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 0.7rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.2rem;
+    }
+
+    table[border="0"] td,
+    table[border="0"] th {
+      padding: 0.6rem 0.4rem;
+      font-size: 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      color: #cbd5f5;
+    }
+
+    /* Digital lifestyle */
+
+    .add-ons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.3rem;
+      margin-top: 1.2rem;
+    }
+
+    .add-on-card .link-row {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* Enterprise sections */
+
+    .enterprise-section {
+      background: radial-gradient(circle at top right, #0b1120 0, #020617 55%);
+      border-top: 1px solid #1f2937;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .enterprise-tag {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Slider */
+
+    .slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top left, rgba(15,23,42,1), rgba(15,23,42,0.98));
+      box-shadow: 0 22px 60px rgba(15,23,42,0.95);
+      padding: 1.6rem 1.8rem;
+      margin-top: 1.5rem;
+      border: 1px solid rgba(37,99,235,0.85);
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      padding-right: 1rem;
+    }
+
+    .slide p {
+      font-size: 0.9rem;
+      color: #cbd5f5;
+    }
+
+    .slide strong {
+      display: block;
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    .slider-dots {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      justify-content: center;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .slider-dot.active {
+      width: 20px;
+      background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+    }
+
+    /* Process / steps */
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .step {
+      position: relative;
+      padding-top: 1.2rem;
+    }
+
+    .step-number {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #38bdf8, #1d4ed8);
+      color: #0b1120;
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 35px rgba(37,99,235,0.9);
+    }
+
+    /* Timeline / infographic */
+
+    .timeline {
+      position: relative;
+      margin-top: 2rem;
+      padding-left: 1.2rem;
+      border-left: 2px dashed rgba(51,65,85,0.85);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -1.35rem;
+      top: 0.15rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: #020617;
+      border: 2px solid var(--accent-soft);
+      box-shadow: 0 10px 25px rgba(37,99,235,0.85);
+    }
+
+    .timeline-item h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+      color: #e5e7eb;
+    }
+
+    .timeline-item p {
+      font-size: 0.86rem;
+      color: #cbd5f5;
+    }
+
+    /* Ecosystem grid */
+
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.4rem;
+    }
+
+    .ecosystem-item {
+      padding: 1rem 1rem;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(15,23,42,1), rgba(15,23,42,0.98));
+      border: 1px solid rgba(51,65,85,0.95);
+      box-shadow: 0 16px 45px rgba(15,23,42,0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      color: #cbd5f5;
+    }
+
+    .ecosystem-item strong {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    /* Accordion FAQ */
+
+    .faq {
+      margin-top: 2rem;
+    }
+
+    .accordion-item {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(15,23,42,1), rgba(15,23,42,0.98));
+      border: 1px solid rgba(51,65,85,0.95);
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 14px 38px rgba(15,23,42,0.9);
+    }
+
+    .accordion-header {
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .accordion-header span {
+      font-weight: 500;
+    }
+
+    .accordion-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 1rem;
+    }
+
+    .accordion-body-inner {
+      padding-bottom: 0.9rem;
+      padding-top: 0.3rem;
+      font-size: 0.86rem;
+      color: #cbd5f5;
+    }
+
+    .accordion-item.open .accordion-body {
+      max-height: 320px;
+    }
+
+    /* CTA Section */
+
+    .grand-cta {
+      background: radial-gradient(circle at center, rgba(37,99,235,0.85) 0, #020617 70%);
+      border-radius: 40px;
+      padding: 2.3rem 2.2rem;
+      box-shadow: 0 30px 90px rgba(15,23,42,1);
+      margin-top: 3.2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr);
+      gap: 1.5rem;
+      align-items: center;
+      border: 1px solid rgba(129,140,248,0.9);
+    }
+
+    .grand-cta h2 {
+      font-size: 1.9rem;
+      margin-bottom: 0.6rem;
+      color: #e5e7eb;
+    }
+
+    .grand-cta p {
+      color: #cbd5f5;
+      font-size: 0.95rem;
+      max-width: 28rem;
+    }
+
+    .grand-cta-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      align-items: flex-end;
+    }
+
+    .grand-cta-aside .badge {
+      background: rgba(15,23,42,0.96);
+      color: #e5e7eb;
+    }
+
+    /* Footer */
+
+    footer {
+      background: #020617;
+      color: #9ca3af;
+      padding: 3.5rem 0 2rem;
+      margin-top: 4rem;
+      border-top: 1px solid #111827;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand img {
+      width: 140px;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.86rem;
+      max-width: 24rem;
+      color: #9ca3af;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.4rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-heading {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .footer-link-list {
+      list-style: none;
+    }
+
+    .footer-link-list li + li {
+      margin-top: 0.4rem;
+    }
+
+    .footer-link-list a {
+      color: #9ca3af;
+    }
+
+    .footer-link-list a:hover {
+      color: #e5e7eb;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(31,41,55,0.9);
+      padding-top: 1rem;
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      color: #6b7280;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .social-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: #e5e7eb;
+    }
+
+    /* Animations and scroll reveal */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 1024px) {
+      .hero-inner,
+      .split,
+      .promo-card,
+      .grand-cta {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        padding-top: 3.5rem;
+      }
+      .hero-main-card img.hero-main-img {
+        height: 260px;
+      }
+      .package-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .flip-grid,
+      .process-steps,
+      .ecosystem-grid,
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-top {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .grand-cta-aside {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-main,
+      .nav-right {
+        display: none;
+      }
+      .hamburger {
+        display: inline-flex;
+      }
+      .header-inner {
+        padding-inline: 1rem;
+      }
+      .hero {
+        padding-top: 2.2rem;
+        padding-bottom: 3.6rem;
+      }
+      section {
+        padding: 3.3rem 0;
+      }
+      .package-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .add-ons,
+      .promo-tiles,
+      .flip-grid,
+      .process-steps,
+      .ecosystem-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .slider {
+        padding-inline: 1.3rem;
+      }
+      .hero-float-top {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero-main-card img.hero-main-img {
+        height: 210px;
+      }
+      .grand-cta {
+        padding: 1.8rem 1.5rem;
+      }
+    }
+
+    /* Mobile nav */
+
+    .mobile-nav {
+      position: fixed;
+      top: 70px;
+      right: 1rem;
+      left: 1rem;
+      background: radial-gradient(circle at top left, #020617, #020617);
+      border-radius: 18px;
+      box-shadow: 0 24px 70px rgba(15,23,42,1);
+      padding: 1rem 1.2rem 1.2rem;
+      z-index: 999;
+      display: none;
+      border: 1px solid rgba(37,99,235,0.8);
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .mobile-nav-section-title {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-bottom: 0.45rem;
+    }
+
+    .mobile-nav-ctas {
+      display: flex;
+      gap: 0.7rem;
+      margin-top: 0.6rem;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Section 1: Global Header -->
+    <header class="site-header" id="top">
+      <div class="header-inner container">
+        <div class="brand">
+          <img src="assets/CBN_logo_03_cf08aa390e.webp" alt="CBN logo" class="brand-logo" />
+        </div>
+        <nav class="nav-main">
+          <a href="#cbn-fiber">CBN Fiber</a>
+          <a href="#cbn-enterprise">CBN Enterprise</a>
+          <a href="#partnerships">Partnerships</a>
+          <a href="#about-us">About Us</a>
+          <a href="#faq-section">Search</a>
+        </nav>
+        <div class="nav-right">
+          <span class="pill">EN</span>
+          <button class="btn-primary">Register Now</button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+          <span></span>
+        </button>
+      </div>
+      <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-section">
+          <div class="mobile-nav-section-title">Navigate</div>
+          <a href="#cbn-fiber">CBN Fiber</a>
+          <a href="#cbn-enterprise">CBN Enterprise</a>
+          <a href="#partnerships">Partnerships</a>
+          <a href="#about-us">About Us</a>
+          <a href="#faq-section">Support / FAQ</a>
+        </div>
+        <div class="mobile-nav-section">
+          <div class="mobile-nav-section-title">Language & Account</div>
+          <span class="pill">EN</span>
+          <div class="mobile-nav-ctas">
+            <button class="btn-primary" style="flex:1;">Register Now</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Section 2: Homepage — CBN Fiber Hero -->
+      <section class="hero" id="cbn-fiber">
+        <div class="hero-parallax-layer surface-grid" data-parallax="0.25"></div>
+        <div class="hero-parallax-layer fibre-wave" data-parallax="0.12"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy reveal">
+            <div class="eyebrow">CBN Fiber</div>
+            <h1>Elevate Your Digital Life</h1>
+            <p>Step confidently into a faster, smarter world with CBN Fiber — Indonesia’s ultra-fast, truly unlimited home internet.
+Built for families who stream, learn, work, play, and live online without compromise.</p>
+            <div class="hero-actions">
+              <button class="btn-primary">Check Promo</button>
+              <button class="btn-ghost">Fiber Safe</button>
+            </div>
+            <div class="hero-meta">
+              <span>Stable. Fast. Limitless.</span>
+              <span>Speeds up to 1 Gbps</span>
+              <span>100% fiber optic technology</span>
+            </div>
+          </div>
+          <div class="hero-visual reveal">
+            <div class="hero-main-card">
+              <div class="hero-float-top">
+                <img src="assets/asian family tech.jpg" alt="Asian family using technology" />
+              </div>
+              <img src="assets/family at home using multiple devices.jpg" alt="Family at home using multiple devices with CBN Fiber" class="hero-main-img" />
+              <div class="hero-float-pill">
+                <span>Internet That Keeps Up With Your Life</span>
+                <strong>Upgrade your home into a high-performance digital hub.</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fiber Safe — Cyber Insurance Section -->
+      <section class="container">
+        <div class="split">
+          <div class="reveal">
+            <div class="badge">Fiber Safe</div>
+            <div class="section-heading">
+              <h2>Fiber Safe — Indonesia’s First Home Internet with Cyber Protection</h2>
+              <p>You deserve more than speed.
+CBN Fiber Safe protects your family from today’s digital threats with built-in cyber insurance, powered by AON &amp; Chubb.</p>
+            </div>
+            <p>A safer home begins with a safer connection.</p>
+            <div class="partner-logos">
+              <img src="assets/AON.png" alt="AON logo" />
+              <img src="assets/CHUBB_Logo_Black_RBG-1_20251117203943_news.webp" alt="Chubb logo" />
+            </div>
+          </div>
+          <div class="reveal">
+            <div class="stacked-img-main">
+              <img src="assets/cyber insurance withdigital lock.jpg" alt="Cyber insurance with digital lock" />
+            </div>
+            <div class="stacked-mini">
+              <img src="assets/image of man finger pointing at digital shield.jpg" alt="Man pointing at digital shield" />
+              <img src="assets/neon bright lock symbol on laptop in a glam room.jpg" alt="Neon lock symbol on laptop" />
+              <img src="assets/digital lock icon.jpg" alt="Digital lock icon" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Samsung Deals & diCBN App -->
+      <section class="container">
+        <div class="promo-tiles">
+          <div class="card promo-card reveal">
+            <div>
+              <div class="card-label">diCBN App Offer</div>
+              <h3>Up to 40% OFF Samsung Favorites</h3>
+              <p>Premium gadgets meet premium internet.
+Enjoy special prices on selected Samsung products — only on the diCBN App.</p>
+              <button class="btn-primary" style="margin-top:1rem;">Get It Now</button>
+            </div>
+            <div class="promo-card-image">
+              <img src="assets/Samsung phone.jpg" alt="Samsung phone" />
+            </div>
+          </div>
+          <div class="card promo-card reveal">
+            <div>
+              <div class="card-label">New Experience</div>
+              <h3>Meet the New diCBN App</h3>
+              <p>A refreshed design.
+More powerful features.
+A smarter way to manage your entire digital life with CBN.</p>
+              <button class="btn-ghost" style="margin-top:1rem;">Install Now</button>
+            </div>
+            <div class="promo-card-image">
+              <img src="assets/table in a pastel brown room beautiful elegant. laptop and phone on table with some fruits on table and notepad.jpg" alt="Laptop and phone on elegant table" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: CBN Fiber — Value Proposition -->
+      <section class="container">
+        <div class="section-heading reveal">
+          <h2>Internet That Keeps Up With Your Life</h2>
+          <p>Stable. Fast. Limitless.
+CBN Fiber delivers speeds up to 1 Gbps, powered by 100% fiber optic technology and supported by 24/7 customer care.</p>
+        </div>
+        <div class="value-highlight reveal">
+          <span>Stable. Fast. Limitless.</span>
+          <span>Speeds up to 1 Gbps</span>
+          <span>100% fiber optic technology</span>
+          <span>24/7 customer care</span>
+        </div>
+
+        <div class="flip-grid" style="margin-top:2rem;">
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="card reveal">
+                  <div class="card-label">ADVANTAGES</div>
+                  <h3>Immersive Digital Experience</h3>
+                  <p>A 100% fiber optic network that ensures stable, reliable Wi-Fi for everyone in the home.</p>
+                  <div style="margin-top:1rem;border-radius:var(--radius-lg);overflow:hidden;">
+                    <img src="assets/Stable. Fast. Limitless.jpg" alt="Stable fast limitless visual" />
+                  </div>
+                </div>
+              </div>
+              <div class="flip-face back">
+                <div class="card">
+                  <div class="card-label">ADVANTAGES</div>
+                  <h3>Immersive Digital Experience</h3>
+                  <p>A 100% fiber optic network that ensures stable, reliable Wi-Fi for everyone in the home.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="card reveal">
+                  <div class="card-label">ADVANTAGES</div>
+                  <h3>Seamless Gaming Performance</h3>
+                  <p>Low-latency direct access to the world’s top game servers.
+When every millisecond counts, trust CBN.</p>
+                  <div style="margin-top:1rem;border-radius:var(--radius-lg);overflow:hidden;">
+                    <img src="assets/data packets and rocket flying up.jpg" alt="Data packets and rocket flying up" />
+                  </div>
+                </div>
+              </div>
+              <div class="flip-face back">
+                <div class="card">
+                  <div class="card-label">ADVANTAGES</div>
+                  <h3>Seamless Gaming Performance</h3>
+                  <p>Low-latency direct access to the world’s top game servers.
+When every millisecond counts, trust CBN.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face">
+                <div class="card reveal">
+                  <div class="card-label">ADVANTAGES</div>
+                  <h3>Entertainment Anywhere</h3>
+                  <p>Stream HD movies and series on any device, anytime — without buffering, limits, or interruptions.</p>
+                  <div style="margin-top:1rem;border-radius:var(--radius-lg);overflow:hidden;">
+                    <img src="assets/cinematic blur background with pearls.jpg" alt="Cinematic blur entertainment mood" />
+                  </div>
+                </div>
+              </div>
+              <div class="flip-face back">
+                <div class="card">
+                  <div class="card-label">ADVANTAGES</div>
+                  <h3>Entertainment Anywhere</h3>
+                  <p>Stream HD movies and series on any device, anytime — without buffering, limits, or interruptions.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: CBN Fiber — Packages -->
+      <section class="container">
+        <div class="section-heading reveal">
+          <h2>Affordable Home Internet for Every Lifestyle</h2>
+          <p>High-speed, unlimited fiber packages starting from IDR 229,000 per month.</p>
+        </div>
+
+        <div class="package-grid">
+          <div class="card package-card reveal">
+            <div class="chip">Fiber 50 – Everyday Essentials</div>
+            <div class="package-price">IDR 229,000 / month</div>
+            <div class="package-note">Up to 50 Mbps</div>
+            <p>Ideal for 1–3 devices
+Perfect for work-from-home, online classes, browsing, social media, and mobile gaming.
+Includes DensGO Lite entertainment.</p>
+          </div>
+          <div class="card package-card reveal">
+            <div class="chip">Fiber 75 – More Power for More Devices</div>
+            <p>Stable speeds for small households with multiple active users.</p>
+          </div>
+          <div class="card package-card featured reveal">
+            <div class="chip">Fiber 100 – Best Seller</div>
+            <div class="package-price">IDR 339,000 / month</div>
+            <p>The perfect balance of performance and value.
+Stream, work, play, and download — all at once.</p>
+          </div>
+          <div class="card package-card reveal">
+            <div class="chip">Fiber 150 / 250 / 500 / 1G — For Heavy Users</div>
+            <p>Built for big families, high-bandwidth devices, 4K streaming, and home studios.
+When speed matters, choose the fiber tier that moves at your pace.</p>
+          </div>
+        </div>
+
+        <!-- Packages Table -->
+        <div class="chart reveal">
+          <div class="badge">Overview</div>
+          <table border="0">
+            <thead>
+              <tr>
+                <th>Package</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fiber 50 – Everyday Essentials</td>
+                <td>Ideal for 1–3 devices. Perfect for work-from-home, online classes, browsing, social media, and mobile gaming.</td>
+              </tr>
+              <tr>
+                <td>Fiber 75 – More Power for More Devices</td>
+                <td>Stable speeds for small households with multiple active users.</td>
+              </tr>
+              <tr>
+                <td>Fiber 100 – Best Seller</td>
+                <td>The perfect balance of performance and value. Stream, work, play, and download — all at once.</td>
+              </tr>
+              <tr>
+                <td>Fiber 150 / 250 / 500 / 1G — For Heavy Users</td>
+                <td>Built for big families, high-bandwidth devices, 4K streaming, and home studios.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="chart-bars">
+            <div class="chart-bar"><span>Fiber 50</span></div>
+            <div class="chart-bar"><span>Fiber 100</span></div>
+            <div class="chart-bar"><span>Fiber 150 / 250 / 500 / 1G</span></div>
+          </div>
+          <div class="chart-caption">
+            High-speed, unlimited fiber packages starting from IDR 229,000 per month.
+          </div>
+        </div>
+
+        <!-- Digital Lifestyle Add-Ons -->
+        <div class="section-heading reveal" style="margin-top:3rem;">
+          <h2>Digital Lifestyle Add-Ons</h2>
+          <p>Complete Your Digital World</p>
+        </div>
+        <div class="add-ons">
+          <div class="card add-on-card reveal">
+            <h3>Complete Your Digital World</h3>
+            <p>Access movies, series, music, and games — all in one seamless experience.</p>
+            <div class="link-row">More Info</div>
+          </div>
+          <div class="card add-on-card reveal">
+            <h3>Cybro Loyalty</h3>
+            <p>Exclusive rewards, easy redemptions, and special deals only for CBN customers.</p>
+            <div class="link-row">More Info</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: CBN Enterprise Homepage -->
+      <section class="enterprise-section" id="cbn-enterprise">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div class="enterprise-tag">CBN Enterprise</div>
+            <h2>Your Trusted Digital Business Partner</h2>
+            <p>Empower your business with secure connectivity, integrated platforms, and dedicated support.
+CBN Enterprise provides the infrastructure that keeps Indonesia’s leading companies moving.</p>
+          </div>
+          <div class="split">
+            <div class="grid grid-2">
+              <div class="card reveal">
+                <div class="card-label">CBN Xcess SOHO</div>
+                <h3>High-Speed, Guaranteed Uptime</h3>
+                <p>Reliable, dedicated bandwidth designed for SOHO, SMEs, and fast-growing businesses.</p>
+                <button class="btn-ghost" style="margin-top:0.9rem;">Learn More</button>
+              </div>
+              <div class="card reveal">
+                <div class="card-label">Gen AI Solutions</div>
+                <h3>Future-Proof Your Business with Generative AI</h3>
+                <p>Automate processes, accelerate productivity, and transform operations with AI-powered tools built into your digital ecosystem.</p>
+                <button class="btn-ghost" style="margin-top:0.9rem;">Learn More</button>
+              </div>
+            </div>
+            <div class="reveal">
+              <div style="border-radius:var(--radius-xl);overflow:hidden;box-shadow:0 24px 70px rgba(15,23,42,0.95);border:1px solid rgba(37,99,235,0.8);margin-bottom:1rem;">
+                <img src="assets/explosive dashboard.jpg" alt="Explosive dashboard" />
+              </div>
+              <div class="slider" id="cbnSlider">
+                <div class="slider-track">
+                  <div class="slide">
+                    <p>Stable. Fast. Limitless.
+CBN Fiber delivers speeds up to 1 Gbps, powered by 100% fiber optic technology and supported by 24/7 customer care.</p>
+                    <strong>Internet That Keeps Up With Your Life</strong>
+                  </div>
+                  <div class="slide">
+                    <p>From one of Indonesia’s first internet service providers to a fully integrated digital ecosystem, CBN has spent nearly three decades building the nation’s digital backbone.</p>
+                    <strong>CBN: Shaping Indonesia’s Digital Future Since 1996</strong>
+                  </div>
+                  <div class="slide">
+                    <p>We set the standard. Others follow.</p>
+                    <strong>Excellence</strong>
+                  </div>
+                </div>
+                <div class="slider-dots">
+                  <button class="slider-dot active" data-index="0"></button>
+                  <button class="slider-dot" data-index="1"></button>
+                  <button class="slider-dot" data-index="2"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Enterprise Value Stack -->
+      <section class="container">
+        <div class="section-heading reveal">
+          <h2>Enterprise Value Stack</h2>
+          <p>Digital Connectivity
+Digital Platform
+Digital Service</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal">
+            <div class="card-label">Digital Connectivity</div>
+            <h3>Digital Connectivity</h3>
+            <p>High-performance connectivity solutions that power your business transformation.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-label">Digital Platform</div>
+            <h3>Digital Platform</h3>
+            <p>Trusted platforms built for performance, scalability, and innovation.</p>
+          </div>
+          <div class="card reveal">
+            <div class="card-label">Digital Service</div>
+            <h3>Digital Service</h3>
+            <p>Technology-driven service solutions that elevate customer experience.</p>
+          </div>
+        </div>
+
+        <div class="section-heading reveal" style="margin-top:2.3rem;">
+          <h2>Process</h2>
+          <p>Digital Connectivity
+Digital Platform
+Digital Service</p>
+        </div>
+        <div class="process-steps">
+          <div class="card step reveal">
+            <div class="step-number">1</div>
+            <h3>Digital Connectivity</h3>
+            <p>High-performance connectivity solutions that power your business transformation.</p>
+          </div>
+          <div class="card step reveal">
+            <div class="step-number">2</div>
+            <h3>Digital Platform</h3>
+            <p>Trusted platforms built for performance, scalability, and innovation.</p>
+          </div>
+          <div class="card step reveal">
+            <div class="step-number">3</div>
+            <h3>Digital Service</h3>
+            <p>Technology-driven service solutions that elevate customer experience.</p>
+          </div>
+          <div class="card step reveal">
+            <div class="step-number">4</div>
+            <h3>CBN Enterprise</h3>
+            <p>CBN Enterprise provides the infrastructure that keeps Indonesia’s leading companies moving.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Enterprise — Key Features -->
+      <section class="container">
+        <div class="section-heading reveal">
+          <h2>Enterprise — Key Features</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal">
+            <h3>🌍 World-Class Service</h3>
+            <p>Trusted by 8,000+ companies across Indonesia and around the world.</p>
+          </div>
+          <div class="card reveal">
+            <h3>⚙️ Technology Ecosystem</h3>
+            <p>Built on advanced infrastructure, cloud services, data centers, and cybersecurity.</p>
+          </div>
+          <div class="card reveal">
+            <h3>📞 24/7 Support</h3>
+            <p>Specialists available around the clock to ensure uninterrupted business operations.</p>
+          </div>
+          <div class="card reveal">
+            <h3>🎯 Customized Solutions</h3>
+            <p>Tailored connectivity and digital platforms designed around your business goals.</p>
+          </div>
+          <div class="card reveal">
+            <h3>🔐 Secure Network</h3>
+            <p>Additional protection against cyber threats with enterprise-grade security layers.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 8: Dedicated On-Demand (Events) -->
+      <section class="container">
+        <div class="section-heading reveal">
+          <h2>Dedicated On-Demand</h2>
+          <p>Fast, Dedicated Internet for Major Events</p>
+        </div>
+        <div class="split">
+          <div class="reveal">
+            <p>CBN delivers high-speed, stable, and scalable connectivity for national and international events — from esports tournaments to corporate live streams and hybrid conferences.</p>
+            <p style="margin-top:1rem;">Perfect for:</p>
+            <ul style="margin-top:0.4rem;margin-left:1rem;font-size:0.9rem;color:#cbd5f5;">
+              <li>Game tournaments</li>
+              <li>Live broadcasts</li>
+              <li>Brand activations</li>
+              <li>Webinars</li>
+              <li>Video conferencing</li>
+              <li>Content creator events</li>
+            </ul>
+            <button class="btn-primary" style="margin-top:1.3rem;">Contact Us</button>
+          </div>
+          <div class="reveal">
+            <!-- Placeholder: event-esports needed -->
+            <!-- Placeholder: event-livestream needed -->
+            <!-- Placeholder: event-conference needed -->
+            <div class="card" style="height:100%;display:flex;align-items:center;justify-content:center;color:#cbd5f5;font-size:0.86rem;">
+              Fast, dedicated internet for game tournaments, live broadcasts, brand activations, webinars, video conferencing, and content creator events.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 9: Corporate History -->
+      <section class="container" id="about-us">
+        <div class="section-heading reveal">
+          <h2>CBN: Shaping Indonesia’s Digital Future Since 1996</h2>
+          <p>From one of Indonesia’s first internet service providers to a fully integrated digital ecosystem, CBN has spent nearly three decades building the nation’s digital backbone.</p>
+        </div>
+        <p class="reveal">Each milestone reflects our mission:
+to enable growth through reliable, secure, and innovative digital technology.</p>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <h4>Pioneers</h4>
+            <p>• Pioneers of early internet services in Indonesia</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <h4>Infrastructure</h4>
+            <p>• First IPv6 implementers
+• Owners of Jakarta–Singapore Dark Fiber
+• Builders of nationwide fiber infrastructure</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <h4>Digital Ecosystem</h4>
+            <p>• Creators of NEX Datacenter
+• Founders of CBN Cloud, Dens.TV, Transcosmos Indonesia</p>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <h4>Scale &amp; Trust</h4>
+            <p>• Over 800,000 homepass and 200,000 fiber customers
+• ISO/IEC 27001 certified
+• Google Verified Peering Provider</p>
+          </div>
+        </div>
+
+        <p class="reveal" style="margin-top:1.5rem;">We don’t just follow technological change —
+we lead it.</p>
+      </section>
+
+      <!-- Section 10: Our Commitment -->
+      <section class="container">
+        <div class="section-heading reveal">
+          <h2>Our Commitment</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal">
+            <h3>Integrity</h3>
+            <p>We uphold trust, honesty, and consistency in every service we deliver.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Respect &amp; Empathy</h3>
+            <p>We center every decision around people — their needs, challenges, and experiences.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Innovation</h3>
+            <p>We push boundaries to bring world-class technology to Indonesia.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Passion for Customer</h3>
+            <p>Your satisfaction drives every product we create.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Excellence</h3>
+            <p>We set the standard. Others follow.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 11: CBN Digital Ecosystem & Grand CTA -->
+      <section class="container" id="partnerships">
+        <div class="section-heading reveal">
+          <h2>CBN Digital Ecosystem</h2>
+          <p>An Integrated Digital Universe</p>
+        </div>
+        <p class="reveal">CBN’s digital ecosystem brings together everything Indonesia needs to stay connected, productive, and future-ready:</p>
+
+        <div class="ecosystem-grid">
+          <div class="ecosystem-item reveal">
+            <strong>NEX Datacenter</strong>
+            <span>Neutral, resilient, top-tier colocation</span>
+          </div>
+          <div class="ecosystem-item reveal">
+            <strong>Transcosmos Indonesia</strong>
+            <span>BPO, digital marketing &amp; contact center excellence</span>
+          </div>
+          <div class="ecosystem-item reveal">
+            <strong>Dens.TV</strong>
+            <span>All-in-one digital entertainment platform</span>
+          </div>
+          <div class="ecosystem-item reveal">
+            <strong>CBN Cloud</strong>
+            <span>Scalable cloud infrastructure and managed services</span>
+          </div>
+          <div class="ecosystem-item reveal">
+            <strong>CBN Business</strong>
+            <span>Enterprise connectivity and digital platforms</span>
+          </div>
+          <div class="ecosystem-item reveal">
+            <strong>CBN Fiber</strong>
+            <span>High-speed home broadband for everyday lifestyles</span>
+          </div>
+          <div class="ecosystem-item reveal">
+            <strong>Fiber Life &amp; Fiber Go</strong>
+            <span>Innovation for Indonesia’s digital communities</span>
+          </div>
+          <div class="ecosystem-item reveal">
+            <!-- Placeholder: ecosystem visual needed -->
+            <strong>Everything connected.</strong>
+            <span>Everything integrated.
+One CBN. One digital future.</span>
+          </div>
+        </div>
+
+        <div class="grand-cta reveal" style="margin-top:3rem;" id="about-us-cta">
+          <div>
+            <h2>Everything connected.
+Everything integrated.
+One CBN. One digital future.</h2>
+            <p>CBN Fiber and CBN Enterprise work together as one integrated digital ecosystem for homes, businesses, and events.</p>
+          </div>
+          <div class="grand-cta-aside">
+            <span class="badge">CBN Fiber</span>
+            <button class="btn-primary">Check Promo</button>
+            <button class="btn-ghost">Contact Us</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQs / Contact -->
+      <section class="container" id="faq-section">
+        <div class="section-heading reveal">
+          <h2>Support / FAQ</h2>
+          <p>Support / FAQ
+CBN Locations
+News
+Careers
+Speed Test</p>
+        </div>
+        <div class="faq">
+          <div class="accordion-item reveal">
+            <div class="accordion-header">
+              <span>Support / FAQ</span>
+              <div class="accordion-icon">+</div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                Stable. Fast. Limitless.
+CBN Fiber delivers speeds up to 1 Gbps, powered by 100% fiber optic technology and supported by 24/7 customer care.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item reveal">
+            <div class="accordion-header">
+              <span>CBN Locations</span>
+              <div class="accordion-icon">+</div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                Over 800,000 homepass and 200,000 fiber customers.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item reveal">
+            <div class="accordion-header">
+              <span>News</span>
+              <div class="accordion-icon">+</div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                We don’t just follow technological change —
+we lead it.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item reveal">
+            <div class="accordion-header">
+              <span>Careers</span>
+              <div class="accordion-icon">+</div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                We uphold trust, honesty, and consistency in every service we deliver.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item reveal">
+            <div class="accordion-header">
+              <span>Speed Test</span>
+              <div class="accordion-icon">+</div>
+            </div>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                High-speed, unlimited fiber packages starting from IDR 229,000 per month.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Section 12: Global Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="assets/CBN_logo_03_cf08aa390e.webp" alt="CBN logo" />
+            <p>CBN Fiber and CBN Business are part of an integrated digital ecosystem for Indonesia’s homes, enterprises, and events.</p>
+          </div>
+          <div class="footer-grid">
+            <div>
+              <div class="footer-heading">CBN Fiber</div>
+              <ul class="footer-link-list">
+                <li><a href="#cbn-fiber">Fiber Home</a></li>
+                <li><a href="#cbn-fiber">Fiber Safe</a></li>
+                <li><a href="#cbn-fiber">Fiber Pro</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="footer-heading">CBN Business</div>
+              <ul class="footer-link-list">
+                <li><a href="#cbn-enterprise">Digital Connectivity</a></li>
+                <li><a href="#cbn-enterprise">Digital Platform</a></li>
+                <li><a href="#cbn-enterprise">Digital Service</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="footer-heading">General</div>
+              <ul class="footer-link-list">
+                <li><a href="#faq-section">Support / FAQ</a></li>
+                <li><a href="#faq-section">CBN Locations</a></li>
+                <li><a href="#faq-section">News</a></li>
+                <li><a href="#faq-section">Careers</a></li>
+                <li><a href="#faq-section">Speed Test</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="footer-heading">About &amp; Apps</div>
+              <ul class="footer-link-list">
+                <li><a href="#about-us">About Us</a></li>
+                <li><a href="#partnerships">Partnerships</a></li>
+                <li><a href="#cbn-fiber">Download diCBN App</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div>&copy; CBN. All rights reserved.</div>
+          <div class="footer-social">
+            <span>Follow Us</span>
+            <!-- Placeholder: social-icons -->
+            <span class="social-icon">in</span>
+            <span class="social-icon">f</span>
+            <span class="social-icon">▶</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Sticky header
+    const header = document.querySelector('.site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile nav
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Parallax
+    const parallaxLayers = document.querySelectorAll('[data-parallax]');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      parallaxLayers.forEach(layer => {
+        const speed = parseFloat(layer.dataset.parallax || '0.2');
+        layer.style.transform = 'translate3d(0,' + (y * speed * -0.4) + 'px,0)';
+      });
+    });
+
+    // Slider
+    const slider = document.getElementById('cbnSlider');
+    const track = slider ? slider.querySelector('.slider-track') : null;
+    const dots = slider ? slider.querySelectorAll('.slider-dot') : [];
+    let currentSlide = 0;
+
+    function goToSlide(index) {
+      if (!track) return;
+      currentSlide = index;
+      track.style.transform = 'translateX(' + (-100 * index) + '%)';
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const index = parseInt(dot.getAttribute('data-index'), 10);
+        goToSlide(index);
+      });
+    });
+
+    if (slider && track && dots.length) {
+      setInterval(() => {
+        const nextIndex = (currentSlide + 1) % dots.length;
+        goToSlide(nextIndex);
+      }, 6000);
+    }
+
+    // Accordion FAQ
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    accordionItems.forEach(item => {
+      const headerEl = item.querySelector('.accordion-header');
+      const iconEl = item.querySelector('.accordion-icon');
+      headerEl.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        accordionItems.forEach(i => i.classList.remove('open'));
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+        accordionItems.forEach(i => {
+          const icon = i.querySelector('.accordion-icon');
+          if (icon) {
+            icon.textContent = i.classList.contains('open') ? '−' : '+';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
